@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>2027 备考作战台 · 任务通关版</title>
+<style>
+  :root {
+    /* Refined Warm Morandi Palette: Silk Ivory + Sage Moss + Soft Terracotta + Mist Lavender */
+    --bg: #FAF8F4;
+    --card: #FFFFFF;
+    --card-soft: #F7F5F0;
+    --border: #EAE5DC;
+    --border-strong: #D9D1C5;
+
+    --ink: #232825;
+    --ink-2: #5A625D;
+    --ink-3: #8D9590;
+
+    --sage: #387B68;
+    --sage-hover: #2C6454;
+    --sage-soft: #E9F4F0;
+    --sage-border: #C4E2D7;
+
+    --coral: #D47254;
+    --coral-soft: #FDF0EB;
+    --coral-border: #F5D0C3;
+
+    --lavender: #6D689E;
+    --lavender-soft: #F2F1FA;
+
+    --amber: #C4832A;
+    --amber-soft: #FDF6E8;
+
+    --rose: #C85258;
+    --rose-soft: #FDEEEF;
+
+    --heat-0: #EFECE6;
+    --heat-1: #C9E6DA;
+    --heat-2: #8DCAB4;
+    --heat-3: #4E9E84;
+    --heat-4: #276351;
+
+    --radius: 18px;
+    --radius-sm: 11px;
+    --shadow-sm: 0 2px 8px rgba(35, 40, 37, 0.035);
+    --shadow: 0 8px 28px rgba(35, 40, 37, 0.05), 0 1px 3px rgba(35, 40, 37, 0.03);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background:
+      radial-gradient(circle at 8% 4%, rgba(141, 202, 180, 0.16), transparent 38%),
+      radial-gradient(circle at 92% 6%, rgba(235, 178, 155, 0.16), transparent 40%),
+      radial-gradient(circle at 50% 95%, rgba(186, 182, 224, 0.12), transparent 42%),
+      var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 20px 18px 68px;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #387B68 0%, #63A38E 55%, #D47254 100%);
+    color: #fff;
+    font-weight: 800;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(56, 123, 104, 0.22);
+    flex-shrink: 0;
+  }
+  .brand-text h1 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: var(--ink);
+  }
+  .brand-text .sub {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    margin-top: 2px;
+  }
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.16s ease;
+  }
+  .btn:hover { background: var(--card-soft); border-color: #C4B9A8; }
+  .btn-sage {
+    background: linear-gradient(135deg, #387B68, #2C6454);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(56, 123, 104, 0.24);
+  }
+  .btn-sage:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn-coral {
+    background: linear-gradient(135deg, #D47254, #C05F42);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(212, 114, 84, 0.22);
+  }
+  .btn-coral:hover { filter: brightness(1.05); }
+  .btn-soft {
+    background: var(--sage-soft);
+    border-color: var(--sage-border);
+    color: var(--sage);
+  }
+  .btn-soft:hover { background: #DCF0E8; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 9px; }
+  .btn-danger { color: var(--rose); border-color: #F3C7C9; background: var(--rose-soft); }
+
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: rgba(255,255,255,0.9);
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .sync-pill:hover { border-color: var(--sage); color: var(--sage); }
+  .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #CBC5BA; }
+  .sync-dot.ok { background: #387B68; box-shadow: 0 0 0 3px rgba(56, 123, 104, 0.18); }
+  .sync-dot.syncing { background: #D47254; animation: pulse 1s infinite; }
+  .sync-dot.err { background: #C85258; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  /* Card Base */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  /* ============================================
+     LAYER 1: AIRY LIGHT GRADIENT MAINLINE BANNER
+     ============================================ */
+  .mainline-card {
+    background: linear-gradient(135deg, #EBF5F0 0%, #FDF6F1 52%, #F3F1FA 100%);
+    border: 1px solid #DFEAE4;
+    border-radius: 20px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .ml-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .ml-kicker {
+    font-size: 11.5px;
+    letter-spacing: 0.6px;
+    color: var(--sage);
+    font-weight: 700;
+  }
+  .ml-headline {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-top: 2px;
+  }
+  .ml-pace-pill {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #E3DDD3;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    max-width: 470px;
+  }
+  .ml-pace-pill strong { color: var(--sage); }
+
+  .ml-stages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 760px) { .ml-stages { grid-template-columns: 1fr; } }
+
+  .ml-step {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(217, 209, 197, 0.7);
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .ml-step:hover { background: #fff; transform: translateY(-1px); }
+  .ml-step.current {
+    background: #FFFFFF;
+    border-color: var(--sage);
+    box-shadow: 0 6px 18px rgba(56, 123, 104, 0.11);
+  }
+  .ml-step-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+  .ml-step.current .ml-step-head { color: var(--coral); font-weight: 700; }
+  .ml-step-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .ml-step-title .pct { color: var(--sage); font-size: 14.5px; }
+  .ml-bar {
+    height: 7px;
+    background: #ECE8E0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .ml-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #5AA68E, #387B68);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  /* ============================================
+     LAYER 2: WEEKLY TASK GOALS + MICRO-START
+     ============================================ */
+  .action-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 860px) { .action-grid { grid-template-columns: 1fr; } }
+
+  .badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .badge-sage { background: var(--sage-soft); color: var(--sage); }
+  .badge-coral { background: var(--coral-soft); color: var(--coral); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); }
+  .badge-lav { background: var(--lavender-soft); color: var(--lavender); }
+
+  .progress-track {
+    width: 100%;
+    height: 9px;
+    background: #EFECE6;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #62AC94, #387B68);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .progress-fill.coral { background: linear-gradient(90deg, #E29278, #D47254); }
+
+  /* Weekly Task List inside Top Left Card */
+  .wk-task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .wk-task-item {
+    border: 1px solid var(--border);
+    background: var(--card-soft);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s;
+  }
+  .wk-task-item.done {
+    background: var(--sage-soft);
+    border-color: var(--sage-border);
+  }
+  .wk-task-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .wk-task-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .wk-task-sub {
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
+  .wk-task-btns {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .mini-chk {
+    border: 1px solid var(--border-strong);
+    background: #fff;
+    color: var(--ink-2);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .mini-chk:hover { border-color: var(--sage); color: var(--sage); }
+  .mini-chk.on {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: #fff;
+  }
+  .unpin-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-3);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 2px 5px;
+  }
+  .unpin-btn:hover { color: var(--rose); }
+
+  /* Right Card: Micro-Start Timer & Streak (No Hour-Grinding Guilt) */
+  .next-rec-pill {
+    background: var(--coral-soft);
+    border: 1px solid var(--coral-border);
+    border-radius: 12px;
+    padding: 10px 13px;
+    margin-bottom: 11px;
+  }
+  .next-rec-pill .k { font-size: 11px; font-weight: 700; color: var(--coral); }
+  .next-rec-pill .t { font-size: 14px; font-weight: 800; color: var(--ink); margin-top: 1px; }
+
+  .timer-modes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 11px;
+  }
+  .mode-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--card-soft);
+    border-radius: 10px;
+    padding: 7px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    color: var(--ink-2);
+    transition: all 0.15s;
+  }
+  .mode-btn:hover { border-color: var(--sage); color: var(--sage); }
+  .mode-btn.active {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: #fff;
+  }
+  .timer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 11px;
+  }
+  .timer-display {
+    font-size: 30px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .streak-footer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .sf-item {
+    text-align: center;
+    background: var(--card-soft);
+    border-radius: 10px;
+    padding: 6px 4px;
+  }
+  .sf-item .k { font-size: 11px; color: var(--ink-3); }
+  .sf-item .v { font-size: 14.5px; font-weight: 800; color: var(--ink); }
+
+  /* Review Strip */
+  .review-strip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 15px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    box-shadow: var(--shadow-sm);
+  }
+  .review-strip .tag {
+    font-weight: 700;
+    color: var(--lavender);
+    background: var(--lavender-soft);
+    padding: 3px 9px;
+    border-radius: 7px;
+    white-space: nowrap;
+  }
+  .review-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .review-pill button {
+    border: none;
+    background: var(--sage-soft);
+    color: var(--sage);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .review-pill button:hover { background: var(--sage); color: #fff; }
+
+  /* Navigation Tabs */
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 5px;
+    border-radius: 14px;
+    width: fit-content;
+    max-width: 100%;
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-tab {
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 8px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .nav-tab:hover { color: var(--ink); background: var(--card-soft); }
+  .nav-tab.active {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Subject Cards */
+  .subject-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 900px) { .subject-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .subject-grid { grid-template-columns: 1fr; } }
+
+  .sub-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 15px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .sub-card:hover { border-color: var(--sage-border); transform: translateY(-1px); }
+  .sub-card.active {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(56, 123, 104, 0.13);
+  }
+  .sub-card .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .sub-card .name { font-size: 14.5px; font-weight: 800; }
+  .sub-card .pct { font-size: 16px; font-weight: 800; color: var(--sage); }
+  .sub-card .meta { font-size: 11.5px; color: var(--ink-2); margin-top: 6px; }
+  .sub-card .link-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--sage);
+    background: var(--sage-soft);
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-top: 7px;
+  }
+
+  /* Chapter List */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-pill {
+    border: 1px solid var(--border);
+    background: var(--card-soft);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .filter-pill.active {
+    background: var(--sage-soft);
+    border-color: var(--sage-border);
+    color: var(--sage);
+  }
+
+  .chapter-list { display: flex; flex-direction: column; gap: 8px; }
+  .chap-row {
+    display: grid;
+    grid-template-columns: 36px 1.45fr auto 0.95fr;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--card);
+    transition: all 0.15s;
+  }
+  .chap-row:hover { border-color: var(--border-strong); }
+  .chap-row.done { background: #F2FAF6; border-color: var(--sage-border); }
+  .chap-row.partial { background: #FFFBF4; border-color: #F3DEC0; }
+
+  @media (max-width: 820px) {
+    .chap-row { grid-template-columns: 30px 1fr; gap: 8px; }
+    .chap-checks { grid-column: 1 / -1; justify-content: flex-start !important; flex-wrap: wrap; }
+    .chap-note-wrap { grid-column: 1 / -1; }
+  }
+
+  .chap-no { font-size: 13px; font-weight: 800; color: var(--ink-3); text-align: center; }
+  .chap-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .chap-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; align-items: center; }
+  .ctag { font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 5px; }
+  .ctag-star { background: var(--coral-soft); color: var(--coral); }
+  .ctag-light { background: #F1EFEA; color: #616763; }
+  .ctag-work { background: var(--lavender-soft); color: var(--lavender); }
+  .ctag-done { background: var(--sage-soft); color: var(--sage); }
+  .ctag-half { background: var(--amber-soft); color: var(--amber); }
+
+  .chap-checks { display: flex; align-items: center; gap: 6px; justify-content: center; }
+  .chk-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1.5px solid var(--border-strong);
+    background: #fff;
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.12s;
+  }
+  .chk-pill:hover { border-color: var(--sage); color: var(--sage); }
+  .chk-pill.on { background: var(--sage); border-color: var(--sage); color: #fff; }
+
+  .pin-btn {
+    border: 1px dashed var(--border-strong);
+    background: transparent;
+    color: var(--ink-3);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .pin-btn:hover { border-color: var(--coral); color: var(--coral); }
+  .pin-btn.pinned {
+    background: var(--coral-soft);
+    border: 1px solid var(--coral-border);
+    color: var(--coral);
+  }
+
+  .note-input {
+    width: 100%;
+    border: 1px solid transparent;
+    background: rgba(247, 245, 240, 0.75);
+    font-size: 12.5px;
+    color: var(--ink-2);
+    padding: 6px 9px;
+    border-radius: 8px;
+    font-family: inherit;
+  }
+  .note-input:hover, .note-input:focus {
+    border-color: var(--sage);
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+  }
+
+  /* Heatmap & Logs */
+  .heatmap-wrap { overflow-x: auto; padding-bottom: 8px; }
+  .heatmap-grid {
+    display: grid;
+    grid-template-rows: repeat(7, 13px);
+    grid-auto-flow: column;
+    grid-auto-columns: 13px;
+    gap: 3px;
+    width: max-content;
+  }
+  .heat-cell { width: 13px; height: 13px; border-radius: 3px; background: var(--heat-0); cursor: pointer; }
+  .heat-cell.l1 { background: var(--heat-1); }
+  .heat-cell.l2 { background: var(--heat-2); }
+  .heat-cell.l3 { background: var(--heat-3); }
+  .heat-cell.l4 { background: var(--heat-4); }
+  .heat-cell.today { outline: 2px solid var(--coral); outline-offset: 1px; }
+  .heat-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); margin-top: 10px; }
+  .heat-legend .box { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1.2fr; gap: 14px; margin-top: 14px; }
+  @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+
+  .form-row { margin-bottom: 10px; }
+  .form-row label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+  .form-control {
+    width: 100%;
+    padding: 8px 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--ink);
+  }
+  .form-control:focus { outline: none; border-color: var(--sage); box-shadow: 0 0 0 3px rgba(56, 123, 104, 0.14); }
+  .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .log-list { max-height: 350px; overflow-y: auto; }
+  .log-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #F2EFEA;
+    font-size: 13px;
+  }
+  .log-item:last-child { border-bottom: none; }
+  .log-meta { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+  .log-del { border: none; background: transparent; color: var(--ink-3); cursor: pointer; font-size: 13px; padding: 2px 6px; }
+  .log-del:hover { color: var(--rose); }
+
+  /* Roadmap & Rules */
+  .stage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+  @media (max-width: 860px) { .stage-grid { grid-template-columns: 1fr; } }
+  .stage-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: var(--shadow-sm); }
+  .stage-card .phase { font-size: 11.5px; font-weight: 700; color: var(--sage); background: var(--sage-soft); display: inline-block; padding: 3px 9px; border-radius: 7px; margin-bottom: 8px; }
+  .stage-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+  .stage-card p { font-size: 12.5px; color: var(--ink-2); margin-bottom: 10px; }
+  .ms-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; padding: 6px 0; cursor: pointer; }
+  .ms-item input { margin-top: 3px; accent-color: var(--sage); width: 15px; height: 15px; cursor: pointer; }
+  .ms-item.done span { text-decoration: line-through; color: var(--ink-3); }
+
+  .rule-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 780px) { .rule-grid { grid-template-columns: 1fr; } }
+  .rule-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+  .rule-card ul { padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
+  .rule-card li { margin-bottom: 8px; }
+  .rule-card li strong { color: var(--ink); }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(35, 40, 37, 0.42);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 490px;
+    padding: 22px;
+    box-shadow: 0 22px 48px rgba(35, 40, 37, 0.18);
+  }
+  .modal h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+  .modal .desc { font-size: 12.5px; color: var(--ink-2); margin-bottom: 14px; line-height: 1.6; }
+  .modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 11px;
+    box-shadow: 0 10px 26px rgba(35, 40, 37, 0.22);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.2s ease;
+    pointer-events: none;
+    z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .muted-hint { font-size: 12px; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="header">
+    <div class="brand-wrap">
+      <div class="logo-badge">27</div>
+      <div class="brand-text">
+        <h1>2027 备考作战台</h1>
+        <div class="sub">任务通关驱动 · 中级 3 科 + CPA 会计 / 财管 · 云端多端自动同步</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="sync-pill" id="btnSyncModal" title="配置一次 GitHub Token 后，手机/公司/家里全自动同步">
+        <span class="sync-dot" id="syncDot"></span>
+        <span id="syncText">开启云端自动同步</span>
+      </button>
+      <button class="btn btn-sm" id="btnBackupModal">备份</button>
+      <button class="btn btn-sm" id="btnDatesModal">日期</button>
+    </div>
+  </header>
+
+  <!-- LAYER 1: MAINLINE BANNER -->
+  <section class="mainline-card">
+    <div class="ml-top">
+      <div>
+        <div class="ml-kicker">2027 备考主线 · 按任务通关，不磨洋工凑时长</div>
+        <div class="ml-headline" id="mlHeadline">当前主线：阶段① 死磕 CPA《会计》</div>
+      </div>
+      <div class="ml-pace-pill" id="mlPacePill">正在计算你的真实通关节奏...</div>
+    </div>
+    <div class="ml-stages">
+      <div class="ml-step current" id="mlStep1" onclick="jumpToStageSubject('cpa_acc')">
+        <div class="ml-step-head">
+          <span>① 现在 ～ 4.15</span>
+          <span id="mlTag1">🔥 当前主攻</span>
+        </div>
+        <div class="ml-step-title">
+          <span>CPA 会计 (联动中级实务)</span>
+          <span class="pct" id="mlPct1">0%</span>
+        </div>
+        <div class="ml-bar"><div class="ml-bar-fill" id="mlBar1" style="width:0%"></div></div>
+      </div>
+
+      <div class="ml-step" id="mlStep2" onclick="jumpToStageSubject('cpa_fm')">
+        <div class="ml-step-head">
+          <span>② 4.16 ～ 6.20</span>
+          <span id="mlTag2">4月检核后开启</span>
+        </div>
+        <div class="ml-step-title">
+          <span>CPA 财管 (联动中级财管)</span>
+          <span class="pct" id="mlPct2">0%</span>
+        </div>
+        <div class="ml-bar"><div class="ml-bar-fill" id="mlBar2" style="width:0%"></div></div>
+      </div>
+
+      <div class="ml-step" id="mlStep3" onclick="jumpToStageSubject('mid_law')">
+        <div class="ml-step-head">
+          <span>③ 6.21 ～ 9.5</span>
+          <span id="mlTag3">考前收官</span>
+        </div>
+        <div class="ml-step-title">
+          <span>经济法 + 双考冲刺</span>
+          <span class="pct" id="mlPct3">0%</span>
+        </div>
+        <div class="ml-bar"><div class="ml-bar-fill" id="mlBar3" style="width:0%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYER 2: WEEKLY TASK FOCUS + MICRO-START -->
+  <section class="action-grid">
+    <!-- Left: Weekly Concrete Task Checklist -->
+    <div class="card">
+      <div class="section-title">
+        <span>🎯 本周主攻任务（打完就收工，不凑时长）</span>
+        <span class="badge badge-coral" id="wkTaskBadge">0 / 2 章已通关</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="wkTaskBar" style="width:0%"></div>
+      </div>
+      <div class="wk-task-list" id="wkTaskList"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+        <span class="muted-hint">在下方章节列表点「+ 本周」可自由调整本周主攻章节</span>
+        <button class="btn btn-soft btn-sm" onclick="autoPickWeeklyTasks()">自动推荐 2 章</button>
+      </div>
+    </div>
+
+    <!-- Right: Zero-Guilt Micro-Start & Streak -->
+    <div class="card">
+      <div class="section-title">
+        <span>⚡ 零思考微启动（只管防断档）</span>
+        <span class="badge badge-sage" id="todayDoneBadge">今日待点亮</span>
+      </div>
+      <div class="next-rec-pill">
+        <div class="k">此刻打开网课直接做这一步</div>
+        <div class="t" id="nextRecTitle">CPA 会计 · 第 01 章 总论</div>
+      </div>
+      <div class="timer-modes">
+        <button class="mode-btn active" data-min="15" onclick="setTimerMode(15, this)">⚡ 15分微启动</button>
+        <button class="mode-btn" data-min="30" onclick="setTimerMode(30, this)">🎧 30分午休</button>
+        <button class="mode-btn" data-min="50" onclick="setTimerMode(50, this)">🔥 50分整块</button>
+      </div>
+      <div class="timer-row">
+        <div class="timer-display" id="timerDisplay">15:00</div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sage btn-sm" id="btnTimerToggle" onclick="toggleTimer()">开始</button>
+          <button class="btn btn-sm" onclick="resetTimer()">重置</button>
+          <button class="btn btn-coral btn-sm" onclick="finishTimerAndLog()">✓ 点亮今日</button>
+        </div>
+      </div>
+      <div class="streak-footer">
+        <div class="sf-item">
+          <div class="k">连续不断档</div>
+          <div class="v" id="streakDays" style="color:var(--sage);">0 天</div>
+        </div>
+        <div class="sf-item">
+          <div class="k">距4.15检核</div>
+          <div class="v" id="cdApril">-- 天</div>
+        </div>
+        <div class="sf-item">
+          <div class="k">距 CPA 考试</div>
+          <div class="v" id="cdCpa">-- 天</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Auto Ebbinghaus Review Strip -->
+  <section class="review-strip">
+    <span class="tag">🔁 自动防遗忘回顾（1/3/7/15天）</span>
+    <div id="reviewItems" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;"></div>
+  </section>
+
+  <!-- Tabs -->
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-tab="chapters" onclick="switchTab('chapters', this)">📚 章节任务清单</button>
+    <button class="nav-tab" data-tab="heatmap" onclick="switchTab('heatmap', this)">🟩 绿点热力图 & 打卡</button>
+    <button class="nav-tab" data-tab="roadmap" onclick="switchTab('roadmap', this)">🧭 阶段里程碑 & 周复盘</button>
+    <button class="nav-tab" data-tab="rules" onclick="switchTab('rules', this)">🎯 提效规则 & 云同步说明</button>
+  </nav>
+
+  <!-- TAB 1: Chapters -->
+  <section class="tab-panel active" id="tab-chapters">
+    <div class="subject-grid" id="subjectSummaryGrid"></div>
+
+    <div class="card">
+      <div class="toolbar">
+        <div class="filter-pills">
+          <button class="filter-pill active" data-filter="all" onclick="setChapterFilter('all', this)">全部章节</button>
+          <button class="filter-pill" data-filter="todo" onclick="setChapterFilter('todo', this)">未通关</button>
+          <button class="filter-pill" data-filter="star" onclick="setChapterFilter('star', this)">★ 周末核心大章</button>
+          <button class="filter-pill" data-filter="light" onclick="setChapterFilter('light', this)">工作日轻量章</button>
+        </div>
+        <span class="muted-hint">硬核验收：倍速听课 + 刷题正确率≥70% = 本章通关</span>
+      </div>
+      <div class="chapter-list" id="chapterList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: Heatmap & Logs -->
+  <section class="tab-panel" id="tab-heatmap">
+    <div class="card">
+      <div class="section-title">
+        <span>2027 不断档绿点热力图（2026-12-21 ～ 2027-09-19）</span>
+        <span class="muted-hint">下班学 15 分钟也会亮浅绿 · 点击格子可补卡</span>
+      </div>
+      <div class="heatmap-wrap">
+        <div class="heatmap-grid" id="heatmapGrid"></div>
+      </div>
+      <div class="heat-legend">
+        <span>未学</span>
+        <span class="box" style="background:var(--heat-0)"></span>
+        <span class="box" style="background:var(--heat-1)"></span>
+        <span class="box" style="background:var(--heat-2)"></span>
+        <span class="box" style="background:var(--heat-3)"></span>
+        <span class="box" style="background:var(--heat-4)"></span>
+        <span>深度学习</span>
+        <span style="margin-left:10px; color:var(--sage); font-weight:600;" id="heatHoverInfo">悬停查看每日记录</span>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="section-title"><span>手动打卡 / 补录</span></div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>日期</label>
+            <input type="date" class="form-control" id="logDate" />
+          </div>
+          <div class="form-row">
+            <label>学习时长（小时，仅作记录参考）</label>
+            <input type="number" step="0.25" min="0.1" max="16" value="1" class="form-control" id="logHours" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>科目</label>
+            <select class="form-control" id="logSubject">
+              <option value="CPA 会计">CPA 会计（含中级实务）</option>
+              <option value="CPA 财管">CPA 财管（含中级财管）</option>
+              <option value="中级经济法">中级经济法</option>
+              <option value="双考机考衔接">双考机考冲刺</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>完成感觉</label>
+            <select class="form-control" id="logMood">
+              <option value="🔥 专注高效">🔥 专注高效</option>
+              <option value="☕ 稳步推进">☕ 稳步推进</option>
+              <option value="⚡ 累但微启动">⚡ 累但微启动（守住底线）</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>今天攻克了什么任务（可选）</label>
+          <input type="text" class="form-control" id="logNote" placeholder="例如：1.8倍速听完存货 + 刷完章节题正确率80%" />
+        </div>
+        <button class="btn btn-sage" onclick="submitManualLog()">保存打卡</button>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>最近打卡记录</span>
+          <span class="muted-hint" id="logCountText">共 0 条</span>
+        </div>
+        <div class="log-list" id="logList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: Roadmap & Weekly Review -->
+  <section class="tab-panel" id="tab-roadmap">
+    <div class="stage-grid" id="stageGrid"></div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="section-title">
+          <span>每周 30 秒极简复盘（周日晚填）</span>
+          <span class="badge badge-sage" id="currentWeekLabel">本周</span>
+        </div>
+        <div class="form-row">
+          <label>本周实际通关了哪几章？（实打实的成果）</label>
+          <input type="text" class="form-control" id="revWin" placeholder="例如：通关了存货和固定资产，错题已清零" />
+        </div>
+        <div class="form-row">
+          <label>本周哪个环节效率低 / 掉坑了？</label>
+          <input type="text" class="form-control" id="revBlock" placeholder="例如：听课倍速太慢，长投没及时刷题" />
+        </div>
+        <div class="form-row">
+          <label>下周要攻克的 2 个硬任务</label>
+          <input type="text" class="form-control" id="revNext" placeholder="例如：拿下长期股权投资 + 资产减值" />
+        </div>
+        <button class="btn btn-sage" onclick="saveWeeklyReview()">保存本周复盘</button>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>历史周复盘存档</span></div>
+        <div class="log-list" id="reviewHistoryList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: Rules -->
+  <section class="tab-panel" id="tab-rules">
+    <div class="rule-grid">
+      <div class="card rule-card">
+        <h3>🎯 任务驱动（彻底戒掉“磨洋工凑时长”）</h3>
+        <ul>
+          <li><strong>只看通关章数，不卷总时长</strong>：每周只钉死 2～3 章硬任务，专注高效 10 小时干完就直接去休息、运动，倒逼自己提效！</li>
+          <li><strong>单章通关 3 步硬标准</strong>：① <strong>1.5~1.8x 倍速听课</strong>（不抄漂亮笔记）；② <strong>24 小时内刷章节题过 70%</strong>；③ <strong>隔 3~7 天只重做标红错题</strong>。</li>
+          <li><strong>一鱼两吃省一半力</strong>：CPA《会计》直接覆盖中级《实务》85%+，CPA《财管》直接覆盖中级《财管》90%+，7 月花 3 周补中级《经济法》差异即可。</li>
+        </ul>
+      </div>
+
+      <div class="card rule-card">
+        <h3>🛡️ 专为在职 INFP 定的防弃坑铁律</h3>
+        <ul>
+          <li><strong>串行死磕，绝不同时开三门</strong>：4.15 前只盯 CPA《会计》一条进度条，看着它一路涨到 75%+ 才有爽感。</li>
+          <li><strong>工作日靠微启动，周末买环境</strong>：下班累了不碰床，点 `⚡ 15分微启动` 做 5 道题点亮浅绿；周六上午出门去图书馆啃 ★ 核心大章。</li>
+          <li><strong>4.15 报名检核开关</strong>：会计通关 ≥75% → 坚定报会计+财管（2028 考审计+税法+战略，2 年过专业保住 2024 经济法）；若 <60% → 务实只报会计+保中级 3 科。</li>
+        </ul>
+      </div>
+
+      <div class="card rule-card">
+        <h3>☁️ 手机 + 公司 + 家里全自动云同步怎么开？</h3>
+        <ul>
+          <li><strong>100% 隐私安全</strong>：本云端网址只是空白外壳，你的进度数据全存在你的<strong>私人仓库</strong> <code>Eva0325/life-planning-guide</code> 里的 <code>study-workbench-data.json</code>，外人完全看不到。</li>
+          <li><strong>每台设备只配一次</strong>：点右上角「开启云端自动同步」，填入你的 GitHub Personal Access Token（勾选 <code>repo</code> 权限），之后<strong>打开网页自动拉取，打钩 1.5 秒后自动静默同步</strong>！</li>
+        </ul>
+      </div>
+
+      <div class="card rule-card">
+        <h3>📅 2027～2028 两年专业阶段总览</h3>
+        <ul>
+          <li><strong>2027 年</strong>：中级 3 科（网课今年到期，必拿证）+ CPA《会计》+ CPA《财管》。</li>
+          <li><strong>2028 年</strong>：CPA《审计》（致同 4 年老本行）+《税法》+《战略》，两年收官专业阶段，完美保住 2024 年通过的经济法！</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Modal: GitHub Auto Sync -->
+<div class="modal-backdrop" id="syncModal">
+  <div class="modal">
+    <h3>☁️ 手机 & 双电脑全自动云同步</h3>
+    <p class="desc">你的所有进度将自动存为私人仓库 <code>Eva0325/life-planning-guide</code> 中的 <code>study-workbench-data.json</code>（仅你本人可见）。Token 只保存在当前设备的浏览器本地。</p>
+    <div class="form-row">
+      <label>私人数据仓库（owner/repo）</label>
+      <input type="text" class="form-control" id="ghRepo" value="Eva0325/life-planning-guide" />
+    </div>
+    <div class="form-row">
+      <label>云端数据文件名</label>
+      <input type="text" class="form-control" id="ghPath" value="study-workbench-data.json" />
+    </div>
+    <div class="form-row">
+      <label>GitHub Personal Access Token（勾选 repo 权限）</label>
+      <input type="password" class="form-control" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" />
+      <div class="muted-hint" style="margin-top:4px;">生成路径：GitHub 右上角头像 → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic) → 勾选 repo</div>
+    </div>
+    <div class="form-row" style="display:flex; align-items:center; gap:8px; margin-top:12px;">
+      <input type="checkbox" id="ghAutoSync" checked style="width:16px; height:16px; accent-color:var(--sage);" />
+      <label for="ghAutoSync" style="margin:0; cursor:pointer; color:var(--ink);">开启全自动同步（打开自动拉取，每次打钩后自动推送）</label>
+    </div>
+    <div id="ghSyncStatus" style="font-size:12.5px; color:var(--ink-2); margin-top:10px;"></div>
+    <div class="modal-actions">
+      <button class="btn btn-sm" onclick="closeModal('syncModal')">关闭</button>
+      <button class="btn btn-sm" onclick="pullFromGithub(false)">⬇ 立即拉取</button>
+      <button class="btn btn-sage btn-sm" onclick="saveAndSyncNow()">✓ 保存并立即同步</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup -->
+<div class="modal-backdrop" id="backupModal">
+  <div class="modal">
+    <h3>💾 本地备份与恢复</h3>
+    <p class="desc">随时导出 JSON 文件留底，或在未开启云同步时跨设备导入。</p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+      <button class="btn btn-sage btn-sm" onclick="exportData()">⬇ 导出备份 (.json)</button>
+      <label class="btn btn-sm" style="cursor:pointer;">
+        ⬆ 导入备份
+        <input type="file" accept=".json" style="display:none;" onchange="importData(event)" />
+      </label>
+    </div>
+    <div style="border-top:1px solid var(--border); padding-top:12px;">
+      <button class="btn btn-danger btn-sm" onclick="resetAllData()">清空全部数据重置</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-sm" onclick="closeModal('backupModal')">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Date Settings -->
+<div class="modal-backdrop" id="datesModal">
+  <div class="modal">
+    <h3>⚙️ 关键考试日期设置</h3>
+    <p class="desc">官方公布 2027 具体日期后可在此修改。</p>
+    <div class="form-row">
+      <label>4 月 CPA 报名检核日</label>
+      <input type="date" class="form-control" id="setAprilDate" />
+    </div>
+    <div class="form-row">
+      <label>2027 CPA 考试日期（预估）</label>
+      <input type="date" class="form-control" id="setCpaDate" />
+    </div>
+    <div class="form-row">
+      <label>2027 中级考试日期（预估）</label>
+      <input type="date" class="form-control" id="setMidDate" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-sm" onclick="closeModal('datesModal')">取消</button>
+      <button class="btn btn-sage btn-sm" onclick="saveSettings()">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ========================
+// 1. SUBJECTS & CHAPTERS
+// ========================
+const SUBJECTS = [
+  {
+    id: 'cpa_acc',
+    name: 'CPA 会计',
+    short: '阶段① 主攻 · 1~4月',
+    chapters: [
+      { id: 'a01', no: '01', name: '总论', type: 'light' },
+      { id: 'a02', no: '02', name: '存货', type: 'light', work: true },
+      { id: 'a03', no: '03', name: '固定资产', type: 'light' },
+      { id: 'a04', no: '04', name: '无形资产', type: 'light' },
+      { id: 'a05', no: '05', name: '投资性房地产', type: 'light' },
+      { id: 'a06', no: '06', name: '长期股权投资与合营安排', type: 'star' },
+      { id: 'a07', no: '07', name: '资产减值', type: 'light', work: true },
+      { id: 'a08', no: '08', name: '负债', type: 'light' },
+      { id: 'a09', no: '09', name: '职工薪酬', type: 'light' },
+      { id: 'a10', no: '10', name: '股份支付', type: 'star' },
+      { id: 'a11', no: '11', name: '借款费用', type: 'light' },
+      { id: 'a12', no: '12', name: '或有事项', type: 'light' },
+      { id: 'a13', no: '13', name: '金融工具', type: 'star' },
+      { id: 'a14', no: '14', name: '租赁', type: 'star' },
+      { id: 'a15', no: '15', name: '持有待售的非流动资产、处置组和终止经营', type: 'light' },
+      { id: 'a16', no: '16', name: '所有者权益', type: 'light' },
+      { id: 'a17', no: '17', name: '收入、费用和利润', type: 'star', work: true },
+      { id: 'a18', no: '18', name: '政府补助', type: 'light' },
+      { id: 'a19', no: '19', name: '所得税', type: 'star' },
+      { id: 'a20', no: '20', name: '非货币性资产交换', type: 'light' },
+      { id: 'a21', no: '21', name: '债务重组', type: 'light' },
+      { id: 'a22', no: '22', name: '外币折算', type: 'light', work: true },
+      { id: 'a23', no: '23', name: '财务报告', type: 'light' },
+      { id: 'a24', no: '24', name: '会计政策、会计估计变更和差错更正', type: 'star' },
+      { id: 'a25', no: '25', name: '资产负债表日后事项', type: 'star' },
+      { id: 'a26', no: '26', name: '企业合并', type: 'star' },
+      { id: 'a27', no: '27', name: '合并财务报表', type: 'star' },
+      { id: 'a28', no: '28', name: '每股收益', type: 'light' },
+      { id: 'a29', no: '29', name: '公允价值计量', type: 'light' },
+      { id: 'a30', no: '30', name: '政府及民间非营利组织会计', type: 'light' }
+    ]
+  },
+  {
+    id: 'cpa_fm',
+    name: 'CPA 财管',
+    short: '阶段② 主攻 · 4~6月',
+    chapters: [
+      { id: 'f01', no: '01', name: '财务管理基本原理', type: 'light' },
+      { id: 'f02', no: '02', name: '财务报表分析和财务预测', type: 'star', work: true },
+      { id: 'f03', no: '03', name: '价值评估基础（货币时间价值/风险报酬）', type: 'star' },
+      { id: 'f04', no: '04', name: '资本成本', type: 'light' },
+      { id: 'f05', no: '05', name: '投资项目资本预算', type: 'star' },
+      { id: 'f06', no: '06', name: '债券、股票价值评估', type: 'star' },
+      { id: 'f07', no: '07', name: '企业价值评估', type: 'star' },
+      { id: 'f08', no: '08', name: '资本结构', type: 'star' },
+      { id: 'f09', no: '09', name: '长期筹资', type: 'light' },
+      { id: 'f10', no: '10', name: '股利分配、股票分割与股票回购', type: 'light' },
+      { id: 'f11', no: '11', name: '营运资金管理（含存货经济订货量）', type: 'light', work: true },
+      { id: 'f12', no: '12', name: '产品成本计算', type: 'star', work: true },
+      { id: 'f13', no: '13', name: '作业成本法', type: 'light' },
+      { id: 'f14', no: '14', name: '本量利分析', type: 'star', work: true },
+      { id: 'f15', no: '15', name: '短期经营决策', type: 'star', work: true },
+      { id: 'f16', no: '16', name: '全面预算', type: 'light', work: true },
+      { id: 'f17', no: '17', name: '企业业绩评价', type: 'light' },
+      { id: 'f18', no: '18', name: '期权价值评估', type: 'star' },
+      { id: 'f19', no: '19', name: '企业并购', type: 'light' },
+      { id: 'f20', no: '20', name: '金融衍生工具融资与投资', type: 'light' }
+    ]
+  },
+  {
+    id: 'mid_law',
+    name: '中级经济法',
+    short: '阶段③ · 7月集中3周',
+    chapters: [
+      { id: 'l01', no: '01', name: '总论（法律行为、代理、仲裁与诉讼）', type: 'light' },
+      { id: 'l02', no: '02', name: '公司法律制度（新公司法重点）', type: 'star' },
+      { id: 'l03', no: '03', name: '合伙企业法律制度', type: 'light' },
+      { id: 'l04', no: '04', name: '物权法律制度（抵押/质押/留置）', type: 'star' },
+      { id: 'l05', no: '05', name: '合同法律制度（核心大题章）', type: 'star' },
+      { id: 'l06', no: '06', name: '金融法律制度（票据、证券、保险）', type: 'star' },
+      { id: 'l07', no: '07', name: '财政法律制度（预算/国资/政府采购）', type: 'light' }
+    ]
+  },
+  {
+    id: 'mid_sprint',
+    name: '双考机考衔接',
+    short: '阶段③ · 8~9月冲刺',
+    chapters: [
+      { id: 's01', no: '01', name: 'CPA 会计近 5 年真题与 3 套全真机考模拟', type: 'star' },
+      { id: 's02', no: '02', name: 'CPA 财管机考公式输入与 3 套全真模拟', type: 'star' },
+      { id: 's03', no: '03', name: '中级《实务》主观题表述差异 + 2 套机考模考', type: 'star' },
+      { id: 's04', no: '04', name: '中级《财管》客观与计算大题 + 2 套机考模考', type: 'light' },
+      { id: 's05', no: '05', name: '中级《经济法》简答题法条背诵 + 2 套模考', type: 'light' },
+      { id: 's06', no: '06', name: '考前高频错题清零 & 考场踩点', type: 'light' }
+    ]
+  }
+];
+
+const STAGES = [
+  {
+    id: 'st1',
+    phase: '阶段① · 现在 ～ 2027.4.15',
+    title: '单科死磕 CPA《会计》',
+    desc: '不碰财管与经济法，专注拿下会计，直接同步覆盖中级实务 85%+。',
+    milestones: [
+      { id: 'm1', text: '1 月底：通关前 7 章（总论～资产减值），建立每周 2~3 章的通关节奏' },
+      { id: 'm2', text: '2 月春节：集中 5 天攻克股份支付、金融工具、租赁等硬骨头' },
+      { id: 'm3', text: '3 月：完成中级网上报名，拿下收入、所得税、合并财务报表' },
+      { id: 'm4', text: '【4.15 检核红线】会计 ≥75% → 报会计+财管；<60% 则只报会计保底' }
+    ]
+  },
+  {
+    id: 'st2',
+    phase: '阶段② · 2027.4.16 ～ 6.20',
+    title: '主攻 CPA《财管》+ 会计错题保温',
+    desc: '80% 精力啃财管公式与计算，每周刷 1 套会计大题防遗忘。',
+    milestones: [
+      { id: 'm5', text: '5 月中旬：通关财管第 1～10 章（价值评估、资本预算、资本结构）' },
+      { id: 'm6', text: '6 月中旬：通关财管第 11～20 章（产品成本、本量利、期权）' },
+      { id: 'm7', text: '【6 月底检核点】会计 + 财管基础全部通关，转入真题演练' }
+    ]
+  },
+  {
+    id: 'st3',
+    phase: '阶段③ · 2027.6.21 ～ 9.5',
+    title: '补经济法 + 双考真题机考冲刺',
+    desc: '7 月 3 周补经济法差异，8 月请 3~5 天年假冲 CPA，考完无缝冲中级。',
+    milestones: [
+      { id: 'm8', text: '7 月中旬：3 周过完中级经济法 7 章重点法条与主观题' },
+      { id: 'm9', text: '8 月下旬：CPA 会计、财管各完成 3 套以上全真机考模拟，稳步赴考' },
+      { id: 'm10', text: '9 月上旬：刷完中级 3 科机考模拟，一次拿证！' }
+    ]
+  }
+];
+
+// Flat lookup map
+const CHAPTER_META = {};
+SUBJECTS.forEach(s => s.chapters.forEach(c => {
+  CHAPTER_META[c.id] = { ...c, subId: s.id, subName: s.name };
+}));
+
+// ========================
+// 2. STATE & PERSISTENCE
+// ========================
+const STORAGE_KEY = 'eva_study_workbench_2027_v1';
+const GH_CONFIG_KEY = 'eva_study_gh_config_v1';
+
+const defaultState = {
+  settings: {
+    aprilDate: '2027-04-15',
+    cpaDate: '2027-08-22',
+    midDate: '2027-09-05'
+  },
+  weeklyPins: ['a01', 'a02'],
+  chapters: {},
+  logs: [],
+  milestones: {},
+  reviews: [],
+  updatedAt: '2026-12-30T00:00:00.000Z'
+};
+
+let state = loadState();
+let currentSubject = 'cpa_acc';
+let currentFilter = 'all';
+let autoPushTimer = null;
+
+function makeId() { return `${Date.now()}_${Math.floor(Math.random() * 10000)}`; }
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
+    const parsed = JSON.parse(raw);
+    return {
+      ...defaultState,
+      ...parsed,
+      settings: { ...defaultState.settings, ...(parsed.settings || {}) },
+      weeklyPins: Array.isArray(parsed.weeklyPins) ? parsed.weeklyPins : ['a01', 'a02'],
+      chapters: parsed.chapters || {},
+      logs: parsed.logs || [],
+      milestones: parsed.milestones || {},
+      reviews: parsed.reviews || []
+    };
+  } catch {
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+}
+
+function saveState(triggerCloud = true) {
+  state.updatedAt = new Date().toISOString();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (triggerCloud) scheduleAutoPush();
+}
+
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function daysBetween(a, b) {
+  return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000);
+}
+
+function getMondayStr(date = new Date()) {
+  const d = new Date(date);
+  const day = d.getDay();
+  d.setDate(d.getDate() + (day === 0 ? -6 : 1 - day));
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ========================
+// 3. CALCULATIONS
+// ========================
+function calcSubjectProgress(subId) {
+  const sub = SUBJECTS.find(s => s.id === subId);
+  if (!sub) return { pct: 0, doneChaps: 0, total: 0 };
+  let score = 0, doneChaps = 0;
+  sub.chapters.forEach(ch => {
+    const r = state.chapters[ch.id] || {};
+    score += (r.video ? 0.45 : 0) + (r.quiz ? 0.40 : 0) + (r.review ? 0.15 : 0);
+    if (r.video && r.quiz) doneChaps++;
+  });
+  return { pct: Math.round((score / sub.chapters.length) * 100), doneChaps, total: sub.chapters.length };
+}
+
+function getHoursByDate() {
+  const map = {};
+  state.logs.forEach(l => { map[l.date] = (map[l.date] || 0) + Number(l.hours || 0); });
+  return map;
+}
+
+function calcStreak(hoursMap) {
+  let streak = 0;
+  const d = new Date();
+  if (!hoursMap[todayStr()]) d.setDate(d.getDate() - 1);
+  while (true) {
+    const ds = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    if (hoursMap[ds] > 0) { streak++; d.setDate(d.getDate() - 1); }
+    else break;
+  }
+  return streak;
+}
+
+function getNextRecommendedChapter() {
+  // First check pinned weekly tasks
+  for (const cid of (state.weeklyPins || [])) {
+    const ch = CHAPTER_META[cid];
+    if (!ch) continue;
+    const r = state.chapters[cid] || {};
+    if (!r.video) return { subId: ch.subId, subject: ch.subName, title: `${ch.subName} · 第 ${ch.no} 章 ${ch.name}（倍速听课）` };
+    if (!r.quiz) return { subId: ch.subId, subject: ch.subName, title: `${ch.subName} · 第 ${ch.no} 章 ${ch.name}（刷题过70%）` };
+  }
+  // Fallback: next unfinished in order
+  const order = ['cpa_acc', 'cpa_fm', 'mid_law', 'mid_sprint'];
+  for (const sid of order) {
+    const sub = SUBJECTS.find(s => s.id === sid);
+    for (const ch of sub.chapters) {
+      const r = state.chapters[ch.id] || {};
+      if (!r.video) return { subId: sid, subject: sub.name, title: `${sub.name} · 第 ${ch.no} 章 ${ch.name}（倍速听课）` };
+      if (!r.quiz) return { subId: sid, subject: sub.name, title: `${sub.name} · 第 ${ch.no} 章 ${ch.name}（刷题过70%）` };
+    }
+  }
+  return { subId: 'mid_sprint', subject: '双考机考衔接', title: '全科章节已通关！直接刷真题模考' };
+}
+
+// ========================
+// 4. RENDERING
+// ========================
+function renderAll() {
+  renderMainline();
+  renderWeeklyTasks();
+  renderStarterCard();
+  renderReviewStrip();
+  renderSubjectCards();
+  renderChapterList();
+  renderHeatmap();
+  renderLogs();
+  renderStages();
+  renderWeeklyReviews();
+  updateSyncUi();
+}
+
+function renderMainline() {
+  const acc = calcSubjectProgress('cpa_acc');
+  const fm = calcSubjectProgress('cpa_fm');
+  const law = calcSubjectProgress('mid_law');
+  const sp = calcSubjectProgress('mid_sprint');
+  const stage3Pct = Math.round((law.pct * 7 + sp.pct * 6) / 13);
+
+  document.getElementById('mlPct1').textContent = acc.pct + '%';
+  document.getElementById('mlBar1').style.width = acc.pct + '%';
+  document.getElementById('mlPct2').textContent = fm.pct + '%';
+  document.getElementById('mlBar2').style.width = fm.pct + '%';
+  document.getElementById('mlPct3').textContent = stage3Pct + '%';
+  document.getElementById('mlBar3').style.width = stage3Pct + '%';
+
+  const s1 = document.getElementById('mlStep1');
+  const s2 = document.getElementById('mlStep2');
+  const s3 = document.getElementById('mlStep3');
+  [s1, s2, s3].forEach(el => el.classList.remove('current'));
+
+  const today = todayStr();
+  const dApril = Math.max(1, daysBetween(today, state.settings.aprilDate));
+  const dCpa = Math.max(1, daysBetween(today, state.settings.cpaDate));
+
+  if (acc.pct < 80) {
+    s1.classList.add('current');
+    document.getElementById('mlHeadline').textContent = `当前主线：阶段① 死磕 CPA《会计》（已通关 ${acc.doneChaps}/30 章）`;
+    document.getElementById('mlTag1').textContent = '🔥 当前主攻';
+    document.getElementById('mlTag2').textContent = '4月检核后开启';
+    document.getElementById('mlTag3').textContent = '考前收官';
+
+    const remainForGate = Math.max(0, 23 - acc.doneChaps);
+    if (remainForGate === 0) {
+      document.getElementById('mlPacePill').innerHTML = `🟢 <strong>4 月检核红线已达成！</strong>会计非常稳，4 月可坚定加报 CPA《财管》。`;
+    } else {
+      const daysPerChap = (dApril / remainForGate).toFixed(1);
+      document.getElementById('mlPacePill').innerHTML = `🎯 距 4.15 检核 <strong>${dApril} 天</strong>，再通关 <strong>${remainForGate} 章</strong>（每 <strong>${daysPerChap} 天</strong> 过 1 章即稳过 75% 红线）`;
+    }
+  } else if (fm.pct < 80) {
+    s2.classList.add('current');
+    document.getElementById('mlHeadline').textContent = `当前主线：阶段② 主攻 CPA《财管》（已通关 ${fm.doneChaps}/20 章）`;
+    document.getElementById('mlTag1').textContent = '✓ 已达标保温';
+    document.getElementById('mlTag2').textContent = '🔥 当前主攻';
+    document.getElementById('mlTag3').textContent = '考前收官';
+    const remFm = Math.max(1, 20 - fm.doneChaps);
+    const dJune = Math.max(1, daysBetween(today, '2027-06-20'));
+    document.getElementById('mlPacePill').innerHTML = `🔥 财管还剩 <strong>${remFm} 章</strong>，距 6.20 还有 <strong>${dJune} 天</strong>（每 <strong>${(dJune/remFm).toFixed(1)} 天</strong> 过 1 章）`;
+  } else {
+    s3.classList.add('current');
+    document.getElementById('mlHeadline').textContent = '当前主线：阶段③ 补经济法 + 双考机考冲刺';
+    document.getElementById('mlTag1').textContent = '✓ 基础通关';
+    document.getElementById('mlTag2').textContent = '✓ 基础通关';
+    document.getElementById('mlTag3').textContent = '🔥 终极冲刺';
+    document.getElementById('mlPacePill').innerHTML = `🏆 距 CPA 考试 <strong>${dCpa} 天</strong>，全力刷近 5 年真题与机考模拟！`;
+  }
+}
+
+function renderWeeklyTasks() {
+  const pins = (state.weeklyPins || []).filter(id => CHAPTER_META[id]);
+  const wrap = document.getElementById('wkTaskList');
+  let doneCnt = 0;
+
+  if (pins.length === 0) {
+    wrap.innerHTML = `<div class="muted-hint" style="padding:14px 4px;">本周还没有选定主攻章节。点右下角「自动推荐 2 章」，或在下方章节表里点「+ 本周」。</div>`;
+    document.getElementById('wkTaskBadge').textContent = '待选定本周任务';
+    document.getElementById('wkTaskBadge').className = 'badge badge-amber';
+    document.getElementById('wkTaskBar').style.width = '0%';
+    return;
+  }
+
+  let subScore = 0;
+  wrap.innerHTML = pins.map(cid => {
+    const ch = CHAPTER_META[cid];
+    const r = state.chapters[cid] || {};
+    const done = r.video && r.quiz;
+    if (done) doneCnt++;
+    subScore += (r.video ? 0.5 : 0) + (r.quiz ? 0.5 : 0);
+    return `
+      <div class="wk-task-item ${done ? 'done' : ''}">
+        <div class="wk-task-left">
+          <div class="wk-task-name">${ch.subName} · 第 ${ch.no} 章 ${ch.name}</div>
+          <div class="wk-task-sub">${done ? '✓ 本章已通关（听课+刷题达标）' : r.video ? '已听课，24h内刷题过70%即可通关' : ch.type==='star' ? '★ 核心大章 · 建议周末整块啃' : '工作日轻量章 · 倍速听完直接刷题'}</div>
+        </div>
+        <div class="wk-task-btns">
+          <button class="mini-chk ${r.video ? 'on' : ''}" onclick="toggleChap('${cid}','video')">${r.video ? '✓' : '○'} 听课</button>
+          <button class="mini-chk ${r.quiz ? 'on' : ''}" onclick="toggleChap('${cid}','quiz')">${r.quiz ? '✓' : '○'} 刷题≥70%</button>
+          <button class="mini-chk ${r.review ? 'on' : ''}" onclick="toggleChap('${cid}','review')">${r.review ? '✓' : '○'} 错题清零</button>
+          <button class="unpin-btn" onclick="toggleWeeklyPin('${cid}')" title="移出本周">✕</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const pct = Math.round((subScore / pins.length) * 100);
+  document.getElementById('wkTaskBar').style.width = pct + '%';
+  const badge = document.getElementById('wkTaskBadge');
+  if (doneCnt === pins.length) {
+    badge.className = 'badge badge-sage';
+    badge.textContent = `🟢 本周 ${doneCnt}/${pins.length} 章全通关！`;
+  } else {
+    badge.className = 'badge badge-coral';
+    badge.textContent = `本周已通关 ${doneCnt} / ${pins.length} 章`;
+  }
+}
+
+function toggleWeeklyPin(cid) {
+  if (!Array.isArray(state.weeklyPins)) state.weeklyPins = [];
+  const idx = state.weeklyPins.indexOf(cid);
+  if (idx >= 0) {
+    state.weeklyPins.splice(idx, 1);
+    showToast('已移出本周主攻任务');
+  } else {
+    if (state.weeklyPins.length >= 4) {
+      showToast('本周最多钉 4 章，防止贪多焦虑哦');
+      return;
+    }
+    state.weeklyPins.push(cid);
+    showToast('已加入本周主攻任务！');
+  }
+  saveState();
+  renderWeeklyTasks();
+  renderStarterCard();
+  renderChapterList();
+}
+
+function autoPickWeeklyTasks() {
+  const order = ['cpa_acc', 'cpa_fm', 'mid_law', 'mid_sprint'];
+  const picked = [];
+  for (const sid of order) {
+    const sub = SUBJECTS.find(s => s.id === sid);
+    for (const ch of sub.chapters) {
+      const r = state.chapters[ch.id] || {};
+      if (!(r.video && r.quiz)) {
+        picked.push(ch.id);
+        if (picked.length >= 2) break;
+      }
+    }
+    if (picked.length >= 2) break;
+  }
+  state.weeklyPins = picked;
+  saveState();
+  renderWeeklyTasks();
+  renderStarterCard();
+  renderChapterList();
+  showToast('已为你挑好接下来 2 个未通关章节');
+}
+
+function renderStarterCard() {
+  const rec = getNextRecommendedChapter();
+  document.getElementById('nextRecTitle').textContent = rec.title;
+
+  const today = todayStr();
+  const hoursMap = getHoursByDate();
+  const todayH = hoursMap[today] || 0;
+  const badge = document.getElementById('todayDoneBadge');
+  if (todayH > 0) {
+    badge.className = 'badge badge-sage';
+    badge.textContent = `🟢 今日已点亮 (${todayH.toFixed(2).replace(/\.00$/, '.0')}h)`;
+  } else {
+    badge.className = 'badge badge-amber';
+    badge.textContent = '今日待点亮';
+  }
+
+  document.getElementById('streakDays').textContent = calcStreak(hoursMap) + ' 天';
+  document.getElementById('cdApril').textContent = Math.max(0, daysBetween(today, state.settings.aprilDate)) + ' 天';
+  document.getElementById('cdCpa').textContent = Math.max(0, daysBetween(today, state.settings.cpaDate)) + ' 天';
+}
+
+function jumpToStageSubject(subId) {
+  currentSubject = subId;
+  switchTab('chapters', document.querySelector('.nav-tab[data-tab="chapters"]'));
+  renderSubjectCards();
+  renderChapterList();
+}
+
+function renderReviewStrip() {
+  const today = todayStr();
+  const intervals = [1, 3, 7, 15];
+  const due = [];
+  SUBJECTS.forEach(sub => {
+    sub.chapters.forEach(ch => {
+      const r = state.chapters[ch.id];
+      if (!r || !r.updatedAt || (!r.video && !r.quiz)) return;
+      if (r.reviewedOn === today) return;
+      const diff = daysBetween(r.updatedAt, today);
+      if (intervals.includes(diff)) {
+        due.push({ chId: ch.id, label: `${sub.name}·第${ch.no}章 ${ch.name}`, diff });
+      }
+    });
+  });
+
+  const el = document.getElementById('reviewItems');
+  if (due.length === 0) {
+    el.innerHTML = `<span class="muted-hint">今天没有到期回顾项。每打完一个章的钩，系统会在第 1/3/7/15 天自动提醒你顺手重做错题。</span>`;
+    return;
+  }
+  el.innerHTML = due.slice(0, 3).map(d => `
+    <span class="review-pill">
+      <span>${d.label} <em style="color:var(--ink-3);font-style:normal;">(${d.diff}天前)</em></span>
+      <button onclick="markReviewedToday('${d.chId}')">✓ 已看</button>
+    </span>
+  `).join('') + (due.length > 3 ? `<span class="muted-hint">+ 另有 ${due.length-3} 章已折迭</span>` : '');
+}
+
+function markReviewedToday(chId) {
+  if (!state.chapters[chId]) state.chapters[chId] = {};
+  state.chapters[chId].reviewedOn = todayStr();
+  saveState();
+  renderReviewStrip();
+  showToast('记忆已加固！');
+}
+
+function renderSubjectCards() {
+  const grid = document.getElementById('subjectSummaryGrid');
+  grid.innerHTML = SUBJECTS.map(sub => {
+    const p = calcSubjectProgress(sub.id);
+    const active = sub.id === currentSubject ? 'active' : '';
+    let linkBadge = `<span class="link-badge">真题 + 机考冲刺</span>`;
+    if (sub.id === 'cpa_acc') linkBadge = `<span class="link-badge">🐟 中级实务同步 ≈ ${Math.min(100, Math.round(p.pct * 1.05))}%</span>`;
+    else if (sub.id === 'cpa_fm') linkBadge = `<span class="link-badge">🐟 中级财管同步 ≈ ${Math.min(100, Math.round(p.pct * 1.1))}%</span>`;
+    else if (sub.id === 'mid_law') linkBadge = `<span class="link-badge">已有 CPA 经济法打底</span>`;
+
+    return `
+      <div class="sub-card ${active}" onclick="selectSubject('${sub.id}')">
+        <div class="top">
+          <span class="name">${sub.name}</span>
+          <span class="pct">${p.pct}%</span>
+        </div>
+        <div class="progress-track" style="height:7px; margin-bottom:6px;">
+          <div class="progress-fill" style="width:${p.pct}%"></div>
+        </div>
+        <div class="meta">${sub.short} · 通关 <strong>${p.doneChaps}/${p.total}</strong> 章</div>
+        ${linkBadge}
+      </div>
+    `;
+  }).join('');
+}
+
+function selectSubject(subId) {
+  currentSubject = subId;
+  renderSubjectCards();
+  renderChapterList();
+}
+
+function setChapterFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderChapterList();
+}
+
+function renderChapterList() {
+  const sub = SUBJECTS.find(s => s.id === currentSubject);
+  const wrap = document.getElementById('chapterList');
+  const pins = state.weeklyPins || [];
+  const list = sub.chapters.filter(ch => {
+    const r = state.chapters[ch.id] || {};
+    if (currentFilter === 'todo') return !(r.video && r.quiz);
+    if (currentFilter === 'star') return ch.type === 'star';
+    if (currentFilter === 'light') return ch.type === 'light';
+    return true;
+  });
+
+  if (list.length === 0) {
+    wrap.innerHTML = `<div class="muted-hint" style="text-align:center; padding:26px;">当前筛选下已全部通关！</div>`;
+    return;
+  }
+
+  wrap.innerHTML = list.map(ch => {
+    const r = state.chapters[ch.id] || {};
+    const done = r.video && r.quiz;
+    const partial = !done && (r.video || r.quiz);
+    const isPinned = pins.includes(ch.id);
+
+    const tags = [];
+    if (ch.type === 'star') tags.push(`<span class="ctag ctag-star">★ 周末核心大章</span>`);
+    else tags.push(`<span class="ctag ctag-light">工作日轻量章</span>`);
+    if (ch.work) tags.push(`<span class="ctag ctag-work">贴合BP存货工作</span>`);
+    if (done) tags.push(`<span class="ctag ctag-done">✓ 已通关</span>`);
+    else if (r.video && !r.quiz) tags.push(`<span class="ctag ctag-half">已听课 · 待刷题</span>`);
+
+    return `
+      <div class="chap-row ${done ? 'done' : partial ? 'partial' : ''}">
+        <div class="chap-no">${ch.no}</div>
+        <div>
+          <div class="chap-title">${ch.name}</div>
+          <div class="chap-tags">${tags.join('')}</div>
+        </div>
+        <div class="chap-checks">
+          <button class="chk-pill ${r.video ? 'on' : ''}" onclick="toggleChap('${ch.id}','video')">${r.video ? '✓' : '○'} 倍速听课</button>
+          <button class="chk-pill ${r.quiz ? 'on' : ''}" onclick="toggleChap('${ch.id}','quiz')">${r.quiz ? '✓' : '○'} 刷题≥70%</button>
+          <button class="chk-pill ${r.review ? 'on' : ''}" onclick="toggleChap('${ch.id}','review')">${r.review ? '✓' : '○'} 错题清零</button>
+          <button class="pin-btn ${isPinned ? 'pinned' : ''}" onclick="toggleWeeklyPin('${ch.id}')">${isPinned ? '📌 本周' : '+ 本周'}</button>
+        </div>
+        <div class="chap-note-wrap">
+          <input class="note-input" type="text" placeholder="一句卡点/进度备注..." value="${escapeHtml(r.note || '')}" onchange="updateChapNote('${ch.id}', this.value)" />
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function toggleChap(chId, field) {
+  if (!state.chapters[chId]) state.chapters[chId] = {};
+  state.chapters[chId][field] = !state.chapters[chId][field];
+  if (state.chapters[chId][field]) {
+    state.chapters[chId].updatedAt = todayStr();
+    // Automatically light up today's green square if not logged yet!
+    const hoursMap = getHoursByDate();
+    if (!hoursMap[todayStr()]) {
+      const ch = CHAPTER_META[chId];
+      state.logs.unshift({
+        id: makeId(),
+        date: todayStr(),
+        hours: 0.5,
+        subject: ch ? ch.subName : 'CPA 会计',
+        mood: '☕ 稳步推进',
+        note: `推进任务：${ch ? ch.name : ''}`
+      });
+    }
+  }
+  saveState();
+  renderAll();
+}
+
+function updateChapNote(chId, val) {
+  if (!state.chapters[chId]) state.chapters[chId] = {};
+  state.chapters[chId].note = val.trim();
+  saveState();
+}
+
+// ========================
+// 5. TIMER & QUICK LOG
+// ========================
+function quickLog(hours, note) {
+  const rec = getNextRecommendedChapter();
+  state.logs.unshift({
+    id: makeId(),
+    date: todayStr(),
+    hours,
+    subject: rec.subject,
+    mood: hours <= 0.25 ? '⚡ 累但微启动' : hours >= 2 ? '🔥 专注高效' : '☕ 稳步推进',
+    note
+  });
+  state.logs.sort((a, b) => b.date.localeCompare(a.date));
+  saveState();
+  renderStarterCard();
+  renderHeatmap();
+  renderLogs();
+  showToast('🟢 今日绿点已点亮！不断档就是胜利');
+}
+
+let timerTotalSec = 15 * 60;
+let timerRemainSec = 15 * 60;
+let timerRunning = false;
+let timerInterval = null;
+
+function setTimerMode(min, btn) {
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    document.getElementById('btnTimerToggle').textContent = '开始';
+  }
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  timerTotalSec = min * 60;
+  timerRemainSec = timerTotalSec;
+  updateTimerDisplay();
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timerRemainSec / 60);
+  const s = timerRemainSec % 60;
+  document.getElementById('timerDisplay').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function toggleTimer() {
+  const btn = document.getElementById('btnTimerToggle');
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    btn.textContent = '继续';
+  } else {
+    timerRunning = true;
+    btn.textContent = '暂停';
+    timerInterval = setInterval(() => {
+      timerRemainSec--;
+      updateTimerDisplay();
+      if (timerRemainSec <= 0) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        btn.textContent = '开始';
+        const hrs = Math.round((timerTotalSec / 3600) * 100) / 100;
+        quickLog(hrs, `⏱ 专注完成 (${Math.round(timerTotalSec/60)}分钟)`);
+        timerRemainSec = timerTotalSec;
+        updateTimerDisplay();
+      }
+    }, 1000);
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerRemainSec = timerTotalSec;
+  document.getElementById('btnTimerToggle').textContent = '开始';
+  updateTimerDisplay();
+}
+
+function finishTimerAndLog() {
+  const elapsed = timerTotalSec - timerRemainSec;
+  const mins = elapsed >= 60 ? Math.round(elapsed / 60) : Math.round(timerTotalSec / 60);
+  const hrs = Math.max(0.25, Math.round((mins / 60) * 4) / 4);
+  resetTimer();
+  quickLog(hrs, `⏱ 专注打卡 (${mins}分钟)`);
+}
+
+// ========================
+// 6. HEATMAP & LOGS
+// ========================
+function renderHeatmap() {
+  const grid = document.getElementById('heatmapGrid');
+  const hoursMap = getHoursByDate();
+  const tStr = todayStr();
+  const start = new Date('2026-12-21T00:00:00');
+  const end = new Date('2027-09-19T00:00:00');
+  let html = '';
+  for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+    const ds = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const h = hoursMap[ds] || 0;
+    let lvl = h >= 4 ? 'l4' : h >= 2 ? 'l3' : h >= 0.75 ? 'l2' : h > 0 ? 'l1' : '';
+    const isToday = ds === tStr ? ' today' : '';
+    html += `<div class="heat-cell ${lvl}${isToday}" onmouseenter="showHeatHover('${ds}', ${h})" onclick="prefillDate('${ds}')"></div>`;
+  }
+  grid.innerHTML = html;
+}
+
+function showHeatHover(ds, h) {
+  document.getElementById('heatHoverInfo').textContent = `${ds}：${h > 0 ? '已点亮 (' + h.toFixed(2).replace(/\.00$/, '.0') + 'h)' : '未打卡'}（点击可补录）`;
+}
+
+function prefillDate(ds) {
+  document.getElementById('logDate').value = ds;
+  showToast(`已选中 ${ds}，可在左侧补录`);
+}
+
+function submitManualLog() {
+  const date = document.getElementById('logDate').value || todayStr();
+  const hours = parseFloat(document.getElementById('logHours').value) || 0.5;
+  const subject = document.getElementById('logSubject').value;
+  const mood = document.getElementById('logMood').value;
+  const note = document.getElementById('logNote').value.trim();
+  state.logs.unshift({ id: makeId(), date, hours, subject, mood, note });
+  state.logs.sort((a, b) => b.date.localeCompare(a.date));
+  document.getElementById('logNote').value = '';
+  saveState();
+  renderStarterCard();
+  renderHeatmap();
+  renderLogs();
+  showToast(`已保存 ${date} 打卡`);
+}
+
+function renderLogs() {
+  const list = document.getElementById('logList');
+  document.getElementById('logCountText').textContent = `共 ${state.logs.length} 条`;
+  if (state.logs.length === 0) {
+    list.innerHTML = `<div class="muted-hint" style="padding:18px 0;">还没有记录。点一下「✓ 点亮今日」或勾完任意一章，绿点就会自动亮起来！</div>`;
+    return;
+  }
+  list.innerHTML = state.logs.slice(0, 40).map(l => `
+    <div class="log-item">
+      <div>
+        <div><strong>${l.date}</strong> · <span style="color:var(--sage);font-weight:800;">${l.hours}h</span> · ${escapeHtml(l.subject)}</div>
+        <div class="log-meta">${escapeHtml(l.mood)}${l.note ? ' ｜ ' + escapeHtml(l.note) : ''}</div>
+      </div>
+      <button class="log-del" onclick="deleteLog('${l.id}')">✕</button>
+    </div>
+  `).join('');
+}
+
+function deleteLog(id) {
+  state.logs = state.logs.filter(l => String(l.id) !== String(id));
+  saveState();
+  renderStarterCard();
+  renderHeatmap();
+  renderLogs();
+  showToast('已删除');
+}
+
+// ========================
+// 7. STAGES & WEEKLY REVIEW
+// ========================
+function renderStages() {
+  document.getElementById('stageGrid').innerHTML = STAGES.map(st => `
+    <div class="stage-card">
+      <div class="phase">${st.phase}</div>
+      <h3>${st.title}</h3>
+      <p>${st.desc}</p>
+      ${st.milestones.map(m => {
+        const checked = !!state.milestones[m.id];
+        return `
+          <label class="ms-item ${checked ? 'done' : ''}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMilestone('${m.id}')" />
+            <span>${m.text}</span>
+          </label>
+        `;
+      }).join('')}
+    </div>
+  `).join('');
+}
+
+function toggleMilestone(id) {
+  state.milestones[id] = !state.milestones[id];
+  saveState();
+  renderStages();
+}
+
+function saveWeeklyReview() {
+  const win = document.getElementById('revWin').value.trim();
+  const block = document.getElementById('revBlock').value.trim();
+  const next = document.getElementById('revNext').value.trim();
+  if (!win && !block && !next) return showToast('至少写一句再保存哦');
+  state.reviews.unshift({
+    id: makeId(),
+    weekKey: `${getMondayStr()} 所在周`,
+    win, block, next,
+    createdAt: todayStr()
+  });
+  document.getElementById('revWin').value = '';
+  document.getElementById('revBlock').value = '';
+  document.getElementById('revNext').value = '';
+  saveState();
+  renderWeeklyReviews();
+  showToast('本周复盘已存档');
+}
+
+function renderWeeklyReviews() {
+  document.getElementById('currentWeekLabel').textContent = `${getMondayStr()} 所在周`;
+  const list = document.getElementById('reviewHistoryList');
+  if (state.reviews.length === 0) {
+    list.innerHTML = `<div class="muted-hint" style="padding:18px 0;">每周日晚花 30 秒写 3 句话，看着自己一步步稳下来。</div>`;
+    return;
+  }
+  list.innerHTML = state.reviews.map(r => `
+    <div class="log-item">
+      <div style="width:100%;">
+        <div><strong>${escapeHtml(r.weekKey)}</strong></div>
+        ${r.win ? `<div class="log-meta">✅ 通关成果：${escapeHtml(r.win)}</div>` : ''}
+        ${r.block ? `<div class="log-meta">⚠️ 效率卡点：${escapeHtml(r.block)}</div>` : ''}
+        ${r.next ? `<div class="log-meta">🎯 下周任务：${escapeHtml(r.next)}</div>` : ''}
+      </div>
+      <button class="log-del" onclick="deleteReview('${r.id}')">✕</button>
+    </div>
+  `).join('');
+}
+
+function deleteReview(id) {
+  state.reviews = state.reviews.filter(r => String(r.id) !== String(id));
+  saveState();
+  renderWeeklyReviews();
+}
+
+// ========================
+// 8. TABS, MODALS, BACKUP
+// ========================
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.getElementById('tab-' + tabId).classList.add('active');
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+document.getElementById('btnSyncModal').onclick = () => {
+  const cfg = loadGhConfig();
+  document.getElementById('ghRepo').value = cfg.repo || 'Eva0325/life-planning-guide';
+  document.getElementById('ghPath').value = cfg.path || 'study-workbench-data.json';
+  document.getElementById('ghToken').value = cfg.token || '';
+  document.getElementById('ghAutoSync').checked = cfg.autoSync !== false;
+  document.getElementById('ghSyncStatus').textContent = '';
+  openModal('syncModal');
+};
+document.getElementById('btnBackupModal').onclick = () => openModal('backupModal');
+document.getElementById('btnDatesModal').onclick = () => {
+  document.getElementById('setAprilDate').value = state.settings.aprilDate;
+  document.getElementById('setCpaDate').value = state.settings.cpaDate;
+  document.getElementById('setMidDate').value = state.settings.midDate;
+  openModal('datesModal');
+};
+
+function saveSettings() {
+  state.settings.aprilDate = document.getElementById('setAprilDate').value || '2027-04-15';
+  state.settings.cpaDate = document.getElementById('setCpaDate').value || '2027-08-22';
+  state.settings.midDate = document.getElementById('setMidDate').value || '2027-09-05';
+  saveState();
+  closeModal('datesModal');
+  renderMainline();
+  renderStarterCard();
+  showToast('考试日期已更新');
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `2027备考进度_${todayStr()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('备份已下载');
+}
+
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!parsed.chapters || !parsed.logs) throw new Error('bad');
+      state = { ...defaultState, ...parsed, settings: { ...defaultState.settings, ...(parsed.settings || {}) } };
+      saveState();
+      renderAll();
+      closeModal('backupModal');
+      showToast('恢复成功！');
+    } catch { showToast('导入失败：文件格式不对'); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+function resetAllData() {
+  if (!confirm('确定要清空所有打钩和打卡记录吗？建议先导出备份。')) return;
+  state = JSON.parse(JSON.stringify(defaultState));
+  saveState();
+  renderAll();
+  closeModal('backupModal');
+  showToast('已重置');
+}
+
+// ========================
+// 9. GITHUB AUTO CLOUD SYNC
+// ========================
+function loadGhConfig() {
+  try { return JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || '{}'); }
+  catch { return {}; }
+}
+
+function saveGhConfig() {
+  const cfg = {
+    repo: document.getElementById('ghRepo').value.trim() || 'Eva0325/life-planning-guide',
+    path: document.getElementById('ghPath').value.trim() || 'study-workbench-data.json',
+    token: document.getElementById('ghToken').value.trim(),
+    autoSync: document.getElementById('ghAutoSync').checked
+  };
+  localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg));
+  updateSyncUi();
+  return cfg;
+}
+
+function setSyncState(mode, label) {
+  const dot = document.getElementById('syncDot');
+  const txt = document.getElementById('syncText');
+  dot.className = 'sync-dot' + (mode ? ' ' + mode : '');
+  if (label) txt.textContent = label;
+}
+
+function updateSyncUi() {
+  const cfg = loadGhConfig();
+  if (cfg.token) setSyncState('ok', cfg.autoSync !== false ? '云端自动同步已开' : 'GitHub 同步已连');
+  else setSyncState('', '开启云端自动同步');
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin);
+}
+
+function base64ToUtf8(b64) {
+  const bin = atob(b64.replace(/\n/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function scheduleAutoPush() {
+  const cfg = loadGhConfig();
+  if (!cfg.token || cfg.autoSync === false) return;
+  setSyncState('syncing', '云端同步中...');
+  clearTimeout(autoPushTimer);
+  autoPushTimer = setTimeout(() => pushToGithub(true), 1500);
+}
+
+async function saveAndSyncNow() {
+  const cfg = saveGhConfig();
+  if (!cfg.token) {
+    document.getElementById('ghSyncStatus').textContent = '请先填入 GitHub Token。';
+    return;
+  }
+  const hasLocalActivity = Object.keys(state.chapters).length > 0 || state.logs.length > 0;
+  if (!hasLocalActivity) {
+    const pulled = await pullFromGithub(true);
+    if (pulled) {
+      document.getElementById('ghSyncStatus').textContent = '✅ 已连接并拉取到云端最新进度！';
+      return;
+    }
+  }
+  await pushToGithub(false);
+}
+
+async function pushToGithub(silent = false) {
+  const cfg = loadGhConfig();
+  const statusEl = document.getElementById('ghSyncStatus');
+  if (!cfg.token) return false;
+  setSyncState('syncing', '云端同步中...');
+  const apiUrl = `https://api.github.com/repos/${cfg.repo}/contents/${cfg.path}`;
+  try {
+    let sha = undefined;
+    const getRes = await fetch(apiUrl, {
+      headers: { Authorization: `token ${cfg.token}`, Accept: 'application/vnd.github.v3+json' },
+      cache: 'no-store'
+    });
+    if (getRes.ok) {
+      const existing = await getRes.json();
+      sha = existing.sha;
+    }
+    const putRes = await fetch(apiUrl, {
+      method: 'PUT',
+      headers: {
+        Authorization: `token ${cfg.token}`,
+        Accept: 'application/vnd.github.v3+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: `Auto-sync study progress (${todayStr()})`,
+        content: utf8ToBase64(JSON.stringify(state, null, 2)),
+        ...(sha ? { sha } : {})
+      })
+    });
+    if (!putRes.ok) {
+      const err = await putRes.json().catch(() => ({}));
+      throw new Error(err.message || `HTTP ${putRes.status}`);
+    }
+    const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    setSyncState('ok', `已同步 ${t}`);
+    if (!silent) {
+      statusEl.textContent = `✅ 推送成功（${t}），后续每次打钩将自动同步！`;
+      showToast('已同步到你的私人仓库');
+    }
+    return true;
+  } catch (err) {
+    setSyncState('err', '同步失败(点此查看)');
+    if (!silent) statusEl.textContent = `❌ 推送失败：${err.message}`;
+    return false;
+  }
+}
+
+async function pullFromGithub(silent = false) {
+  const cfg = loadGhConfig();
+  const statusEl = document.getElementById('ghSyncStatus');
+  if (!cfg.token) return false;
+  setSyncState('syncing', '正在拉取云端...');
+  const apiUrl = `https://api.github.com/repos/${cfg.repo}/contents/${cfg.path}`;
+  try {
+    const res = await fetch(apiUrl, {
+      headers: { Authorization: `token ${cfg.token}`, Accept: 'application/vnd.github.v3+json' },
+      cache: 'no-store'
+    });
+    if (!res.ok) {
+      if (res.status === 404) {
+        setSyncState('ok', '云端待首次推送');
+        if (!silent) statusEl.textContent = '私人仓库里还没有数据文件，点「保存并立即同步」即可创建。';
+        return false;
+      }
+      throw new Error(`HTTP ${res.status}`);
+    }
+    const data = await res.json();
+    const remote = JSON.parse(base64ToUtf8(data.content));
+    const remoteTime = new Date(remote.updatedAt || 0).getTime();
+    const localTime = new Date(state.updatedAt || 0).getTime();
+
+    if (!silent || remoteTime >= localTime) {
+      state = { ...defaultState, ...remote, settings: { ...defaultState.settings, ...(remote.settings || {}) } };
+      saveState(false);
+      renderAll();
+    }
+    const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    setSyncState('ok', `已同步 ${t}`);
+    if (!silent) {
+      statusEl.textContent = `✅ 已拉取云端最新进度（${t}）`;
+      showToast('已拉取云端最新进度');
+    }
+    return true;
+  } catch (err) {
+    setSyncState('err', '拉取失败');
+    if (!silent) statusEl.textContent = `❌ 拉取失败：${err.message}`;
+    return false;
+  }
+}
+
+// ========================
+// 10. INIT
+// ========================
+document.getElementById('logDate').value = todayStr();
+renderAll();
+(function autoPullOnLoad() {
+  const cfg = loadGhConfig();
+  if (cfg.token && cfg.autoSync !== false) pullFromGithub(true);
+})();
+</script>
+</body>
+</html>
